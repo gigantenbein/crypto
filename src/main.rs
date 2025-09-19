@@ -1,5 +1,6 @@
 use base64;
 use std::collections::HashMap;
+use std::fs::File;
 
 fn calculate_letter_frequency(input_string: &str) -> HashMap<char, f64> {
     let mut frequency_map: HashMap<char, usize> = HashMap::new();
@@ -80,6 +81,8 @@ fn calculate_score(input_string: &str) -> f64 {
     // Normalize the score by the number of letters in the string
     if total_letters > 0 {
         score /= total_letters as f64;
+    } else {
+        score = 1.0;
     }
 
     1.0 - score // Invert the score so that higher scores indicate better matches
@@ -179,5 +182,16 @@ fn test_set1_challenge3() {
         // println!("The candidate value: {} encoded as {:x}", result_string, n);
         println!("The candidate value: {:x} has score {}", n, score);
     }
-    println!("The candidate value: {:x} has score {}", candidate, base_score);
+
+    key_byte = candidate as u8;
+    let bytes: Vec<u8> = vec![key_byte; length];
+    let xor_result = xor_bytes(&bytes, &enc_hex_bytes);
+    let s = String::from_utf8_lossy(&xor_result);
+    println!("The candidate value: {:x} has score {} and {}", candidate, base_score, s);
+}
+
+#[test]
+fn test_set1_challenge4() {
+    // Open the relevant file in rust
+    let mut file = File::open("4.txt")?;
 }
